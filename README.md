@@ -1,0 +1,1 @@
+# gerenciador-vendas-flask
