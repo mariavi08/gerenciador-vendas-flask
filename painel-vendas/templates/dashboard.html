@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>📊 Dashboard</h2>
+
+<p><strong>Total de vendas:</strong> {{ total_vendas }}</p>
+<p><strong>Faturamento total:</strong> R$ {{ "%.2f"|format(faturamento_total) }}</p>
+
+<canvas id="grafico" width="400" height="200"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('grafico');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: {{ labels|tojson }},
+        datasets: [{
+            label: 'Faturamento por mês',
+            data: {{ valores|tojson }}
+        }]
+    }
+});
+</script>
+
+<a href="/">⬅ Voltar</a>
+
+{% endblock %}

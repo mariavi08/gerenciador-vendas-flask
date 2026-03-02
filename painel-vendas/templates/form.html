@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<form method="POST">
+    Produto: <input type="text" name="produto" value="{{ venda.produto if venda else '' }}"><br><br>
+    Valor: <input type="number" step="0.01" name="valor" value="{{ venda.valor if venda else '' }}"><br><br>
+    Quantidade: <input type="number" name="quantidade" value="{{ venda.quantidade if venda else '' }}"><br><br>
+    Data: <input type="date" name="data" value="{{ venda.data if venda else '' }}"><br><br>
+
+    <button type="submit">Salvar</button>
+</form>
+
+<a href="/">⬅ Voltar</a>
+
+{% endblock %}

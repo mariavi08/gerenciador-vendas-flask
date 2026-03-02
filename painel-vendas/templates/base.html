@@ -1,0 +1,18 @@
+<!DOCTYPE html >
+<html>
+<head>
+    <title>Painel de Vendas</title>
+    <link rel="stylesheet" href="{{url_for('static, filename=''style.css')}}">
+</head>
+<body>
+    <h1> Painel de Gestão de vendas</h1>
+    
+
+<a href="/">🏠 Início</a> |
+<a href="/dashboard">📊 Dashboard</a>
+
+
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

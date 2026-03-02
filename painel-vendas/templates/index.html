@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<a href = "/nova"> ➕ Nova venda</a>
+
+<table border = "1" >
+    <tr>
+        <th> Produto</th>
+        <th>Valor</th>
+        <th>Quantidade</th>
+        <th>Data</th>
+        <th>Ações</th>
+
+    </tr>
+    {% for venda in vendas %}
+    <tr>
+        <td>{{venda.produto }}</td>
+        <td>{{venda.valor }}</td>
+        <td>{{venda.quantidade }}</td>
+        <td>{{venda.data }}</td>
+        <td>
+            <a href="/editar/ {{venda.id}}">✏️</a>
+            <a href="/deletar/{{venda.id}}">🗑️</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
